@@ -1,0 +1,222 @@
+/* -- CONFIGURATION GLOBALE --*/
+:root {
+    --bg-main: #0b0f19;
+    --bg-card: #151c2c;
+    --accent: #2563eb;
+    --accent-success: #10b981;
+    --accent-danger: #ef4444;
+    --txt-main: #f3f4f6;
+    --txt-muted: #9ca3af;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--txt-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* -- CONTENEUR PRINCIPAL */
+.app-container {
+    width: 100%;
+    max-width: 1000px;
+    background: linear-gradient(145deg, #111827, #0b0f19);
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.05)
+}
+
+/* -- HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    border-bottom: 1px solid rgba(255, 255, 255, 255);
+    padding-bottom: 20px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -1px;  
+}
+
+.logo span{
+    color: var(--accent);
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 500;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    background-color: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+/* DASHBOARD GRID */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+/* CARTES ET BLOC */
+.balance-card {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, #1e40af, #2563eb);
+    border-radius: 20px;
+    padding: 30px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(37,99,235,0.2);
+}
+
+.card-label { 
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(255, 255,255,0.7);
+    letter-spacing: 1px;
+}
+
+.card-amount {
+    font-size: 42px;
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+.card-chip {
+    position: absolute;
+    right: 30px;
+    top: 50px;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+}
+
+.action-box, .history-box {
+    background-color: var(--bg-card);
+    border-radius: 20px;
+    padding: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.h3 {
+    font-size: 18px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+/* formulaire */
+.input-group{
+    margin-bottom: 16px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 13px;
+    color: var(--txt-muted);
+    margin-bottom: 8px;
+}
+
+select, input {
+    width: 100%;
+    padding: 12px 16px;
+    background-color: var(--bg-main);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color:white;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+select:focus, input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(37, 99,235, 0.15);
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-submit:hover{
+    background-color: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+/* listes des transactions */
+.transactions-list {
+    max-height: 220px;
+    overflow-y:auto ;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-right: 5px;
+}
+
+/* Personnalisation de la scrollbar */
+.transactions-list::-webkit-scrollbar-thumb{
+    background-color: rgba(255, 255, 255, 0.01);
+    border-radius: 1opx;
+}
+
+.item-transaction {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px;
+    background-color: rgba(255, 255, 255, 0.02);
+    border-radius: 12px;
+    border-left: 4px solid var(--accent);
+    animation: fadeIn 0.4s ease forwards;
+}
+
+.item-transaction.depot {border-left-color: var(--accent-success);}
+.item-transaction.retrait {border-left-color: var(--accent-danger);}
+
+.tx-info p {font-size: 14px; font-weight: 600; }
+.txt-info span {font-size: 11px; color: var(--text-muted);}
+.txt-amount {font-weight: 700; font-size: 15px;}
+
+.tx-amount.plus {color: var(--accent-success);}
+.tx-amount.moins { color: var(--accent-danger);}
+
+/* Animation */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(10px);}
+    to {opacity: 1; transform: translateY(0);}
+}
